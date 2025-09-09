@@ -1,122 +1,99 @@
-import React, { useRef } from "react";
-import {
-  View,
-  TouchableOpacity,
-  Text,
-  StyleSheet,
-  Animated,
-  Dimensions,
-} from "react-native";
-import Icon from "react-native-vector-icons/MaterialCommunityIcons";
-import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import CustomBottomSheet from "../components/CustomBottomSheet";
-import RBSheet from "react-native-raw-bottom-sheet";
+import React from 'react';
+import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { DashboardScreen, AnalyticsScreen, BudgetScreen, ProfileScreen, TransactionScreen } from '../screens';
 
-const { width } = Dimensions.get("window");
 
-const ICONS: Record<string, string> = {
-  Dashboard: "home",
-  Progress: "chart-line",
-  RiskOMeter: "shield-check",
-  Settings: "cog",
+const Tab = createBottomTabNavigator();
+
+const CustomTabBar = ({ state, descriptors, navigation }: any) => {
+  return (
+    <View style={styles.tabContainer}>
+      {state.routes.map((route: any, index: number) => {
+        const { options } = descriptors[route.key];
+        const label =
+          options.tabBarLabel !== undefined
+            ? options.tabBarLabel
+            : options.title !== undefined
+            ? options.title
+            : route.name;
+
+        const isFocused = state.index === index;
+
+        const onPress = () => {
+          const event = navigation.emit({
+            type: 'tabPress',
+            target: route.key,
+            canPreventDefault: true,
+          });
+
+          if (!isFocused && !event.defaultPrevented) {
+            navigation.navigate(route.name);
+          }
+        };
+
+        const icons: Record<string, string> = {
+          Dashboard: 'view-dashboard-outline',
+          Analytics: 'chart-line',
+          Transactions: 'swap-horizontal',
+          Budget: 'wallet-outline',
+          Profile: 'account-outline',
+        };
+
+        return (
+          <TouchableOpacity
+            key={route.name}
+            accessibilityRole="button"
+            accessibilityState={isFocused ? { selected: true } : {}}
+            onPress={onPress}
+            style={styles.tabButton}
+          >
+            <Icon
+              name={icons[route.name]}
+              size={24}
+              color={isFocused ? '#2ecc71' : '#95a5a6'}
+            />
+            <Text style={[styles.tabLabel, { color: isFocused ? '#2ecc71' : '#95a5a6' }]}>
+              {label}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
 };
 
-export default function CustomBottomTabs({ state, descriptors, navigation }: BottomTabBarProps) {
-  const fabScale = useRef(new Animated.Value(1)).current;
-  const sheetTranslateY = useRef(new Animated.Value(100)).current;
-  const refRBSheet = useRef<RBSheet>(null);
-
-  const handleFabPressIn = () => {
-    Animated.spring(fabScale, { toValue: 0.9, useNativeDriver: true }).start();
-    Animated.spring(sheetTranslateY, { toValue: 0, damping: 15, stiffness: 150, mass: 0.5, useNativeDriver: true }).start();
-    refRBSheet.current?.open();
-  };
-
-  const handleFabPressOut = () => {
-    Animated.spring(fabScale, { toValue: 1, friction: 3, tension: 120, useNativeDriver: true }).start();
-  };
-
+export default function CustomBottomTabs() {
   return (
-    <>
-      {/* Bottom Tab Wrapper */}
-      <View style={styles.wrapper}>
-        {/* Tab Bar */}
-        <View style={styles.tabBar}>
-          {state.routes.map((route, index) => {
-            if (route.name === "AddWorkout") return null;
-
-            const { options } = descriptors[route.key];
-            const label = options.tabBarLabel ?? options.title ?? route.name;
-            const isFocused = state.index === index;
-
-            const scaleAnim = useRef(new Animated.Value(isFocused ? 1.2 : 1)).current;
-            Animated.spring(scaleAnim, { toValue: isFocused ? 1.2 : 1, useNativeDriver: true }).start();
-
-            return (
-              <TouchableOpacity
-                key={route.key}
-                onPress={() => !isFocused && navigation.navigate(route.name)}
-                style={styles.tabItem}
-                activeOpacity={0.8}
-              >
-                <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
-                  <Icon name={ICONS[route.name]} size={26} color={isFocused ? "#2BB673" : "#999"} />
-                </Animated.View>
-                <Text style={[styles.label, isFocused && styles.labelFocused]}>{label}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {/* Floating Action Button */}
-        {/* <Animated.View style={[styles.fabContainer, { transform: [{ scale: fabScale }] }]}>
-          <TouchableOpacity activeOpacity={1} onPressIn={handleFabPressIn} onPressOut={handleFabPressOut}>
-            <View style={styles.fabButton}>
-              <Icon name="plus" size={32} color="#fff" />
-            </View>
-          </TouchableOpacity>
-        </Animated.View> */}
-      </View>
-
-      {/* BottomSheet */}
-      <Animated.View style={{ transform: [{ translateY: sheetTranslateY }] }}>
-        <CustomBottomSheet refRBSheet={refRBSheet} />
-      </Animated.View>
-    </>
+    <NavigationContainer>
+      <Tab.Navigator tabBar={(props) => <CustomTabBar {...props} />}>
+        <Tab.Screen name="Dashboard" component={DashboardScreen} />
+        <Tab.Screen name="Analytics" component={AnalyticsScreen} />
+        <Tab.Screen name="Transactions" component={TransactionScreen} />
+        <Tab.Screen name="Budget" component={BudgetScreen} />
+        <Tab.Screen name="Profile" component={ProfileScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { position: "absolute", bottom: 0, width, alignItems: "center" },
-  tabBar: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    backgroundColor: "#fff",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingVertical: 12,
-    paddingHorizontal: 10,
-    shadowColor: "#000",
-    shadowOpacity: 0.06,
-    shadowOffset: { width: 0, height: -3 },
-    shadowRadius: 10,
-    elevation: 10,
+  tabContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    height: 60,
+    borderTopWidth: 1,
+    borderTopColor: '#ecf0f1',
   },
-  tabItem: { flex: 1, alignItems: "center", paddingVertical: 6 },
-  label: { fontSize: 12, color: "#999", marginTop: 4 },
-  labelFocused: { color: "#2BB673", fontWeight: "700" },
-  fabContainer: { position: "absolute", bottom: 30, alignSelf: "center" },
-  fabButton: {
-    backgroundColor: "#2BB673",
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    alignItems: "center",
-    justifyContent: "center",
-    elevation: 8,
-    shadowColor: "#000",
-    shadowOpacity: 0.15,
-    shadowOffset: { width: 0, height: 3 },
-    shadowRadius: 8,
+  tabButton: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  tabLabel: {
+    fontSize: 12,
+    marginTop: 2,
   },
 });

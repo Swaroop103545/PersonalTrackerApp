@@ -1,34 +1,31 @@
-export type Palette = {
-  background: string;
-  card: string;
-  textPrimary: string;
-  textSecondary: string;
-  border: string;
-  accentYellow: string;
-  success: string;
-  error: string;
+const colors = {
+  primary: "#008000",
+  primaryDark: "#1E3A8A",
+  primaryLight: "#DBEAFE",
+  seaGreen: "#2E8B57",	
+
+  secondary: "#8B5CF6",
+  secondaryDark: "#4C1D95",
+  secondaryLight: "#EDE9FE",
+
+  success: "#10B981",
+  error: "#EF4444",
+  warning: "#F59E0B",
+  info: "#06B6D4",
+
+  background: "#F9FAFB",
+  cardBackground: "#FFFFFF",
+  border: "#E5E7EB",
+  textPrimary: "#111827",
+  textSecondary: "#6B7280",
+  disabled: "#9CA3AF",
+  appBackground: "#000",
+
+  // Dark Mode
+  darkBackground: "#111827",
+  darkCardBackground: "#1F2937",
+  darkTextPrimary: "#F9FAFB",
+  darkTextSecondary: "#D1D5DB",
 };
 
-export const lightColors: Palette = {
-  background: '#ffffff',
-  card: '#f6f6f6',
-  textPrimary: '#111111',
-  textSecondary: '#6b6b6b',
-  border: '#e6e6e6',
-  accentYellow: '#FFF200',
-  success: '#2BB673',
-  error: '#E74C3C',
-};
-
-export const darkColors: Palette = {
-  background: '#141A15',
-  card: '#20271F',
-  textPrimary: '#F1F4EC',
-  textSecondary: '#B8BEAF',
-  border: '#2C3529',
-  accentYellow: '#FFF200',
-  success: '#2BB673',
-  error: '#E74C3C',
-};
-
-
+export default colors;

@@ -1,6 +1,6 @@
 import React from 'react';
-import { DashboardScreen } from './src/screens';
+import { AnalyticsScreen, BudgetScreen, DashboardScreen, ProfileScreen, TransactionScreen } from './src/screens';
 
 export default function App() {
-  return <DashboardScreen />;
+  return <AnalyticsScreen />;
 }

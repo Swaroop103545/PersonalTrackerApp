@@ -14,6 +14,16 @@ const typography = {
     fontWeight: "500" as const,
     lineHeight: 26,
   },
+  h4: {
+    fontSize: 16,
+    fontWeight: "500" as const,
+    lineHeight: 24,
+  },
+  h5: {
+    fontSize: 14,
+    fontWeight: "500" as const,
+    lineHeight: 20,
+  },
   body: {
     fontSize: 16,
     fontWeight: "400" as const,

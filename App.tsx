@@ -1,26 +1,13 @@
-import React from 'react';
-import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
-import { store, persistor } from './src/redux/store/store';
-import { View, ActivityIndicator, StatusBar } from 'react-native';
-import AppNavigator from './src/navigation/AppNavigator';
-import { ThemeProvider } from './src/context/ThemeContext';
+import { View, Text } from 'react-native'
+import React from 'react'
+import WelcomeScreen from './src/screens/Auth/WelcomeScreen'
 
-export default function App() {
+const App = () => {
   return (
-    <ThemeProvider>
-    <Provider store={store}>
-      <PersistGate loading={<Loading />} persistor={persistor}>
-        <StatusBar barStyle="dark-content" />
-        <AppNavigator />
-      </PersistGate>
-    </Provider>
-    </ThemeProvider>
-  );
+    <>
+      <WelcomeScreen />
+    </>
+  )
 }
 
-const Loading = () => (
-  <View style={{flex:1,alignItems:'center',justifyContent:'center'}}>
-    <ActivityIndicator size="large" />
-  </View>
-);
+export default App

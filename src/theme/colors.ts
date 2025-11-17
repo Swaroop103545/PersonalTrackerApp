@@ -1,34 +1,39 @@
-export type Palette = {
-  background: string;
-  card: string;
-  textPrimary: string;
-  textSecondary: string;
-  border: string;
-  accentYellow: string;
-  success: string;
-  error: string;
+interface Palette {
+  text: {
+    secondary: string;
+    error: string;
+    success: string;
+  };
+  background: {
+    default: string;
+    card: string;
+    lightCard: string;
+    input: string;
+  };
+  common: {
+    primary: string;
+    white: string;
+    black: string;
+  };
+}
+
+export const colors: Palette = {
+  text: {
+    secondary: "#9EB7A8",
+    error: "#A65552",
+    success: "#2F8F4A",
+  },
+  background: {
+    default: "#111714",
+    card: "#1C2620",
+    lightCard: "#29382F",
+    input: "#1F2937",
+  },
+  common: {
+    primary: "#38E07B",
+    white: "#FFFFFF",
+    black: "#111714",
+  },
 };
 
-export const lightColors: Palette = {
-  background: '#ffffff',
-  card: '#f6f6f6',
-  textPrimary: '#111111',
-  textSecondary: '#6b6b6b',
-  border: '#e6e6e6',
-  accentYellow: '#FFF200',
-  success: '#2BB673',
-  error: '#E74C3C',
-};
-
-export const darkColors: Palette = {
-  background: '#141A15',
-  card: '#20271F',
-  textPrimary: '#F1F4EC',
-  textSecondary: '#B8BEAF',
-  border: '#2C3529',
-  accentYellow: '#FFF200',
-  success: '#2BB673',
-  error: '#E74C3C',
-};
-
-
+export default { colors };
